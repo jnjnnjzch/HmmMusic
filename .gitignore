@@ -1,0 +1,17 @@
+.work/
+node_modules/
+*.log
+.env*
+*.local
+*.hmm
+*.rpp
+*.mid
+*.wav
+!docs/assets/example.wav
+*.mp3
+*.m4a
+*.flac
+*.zip
+*.exe
+作品/
+导出/

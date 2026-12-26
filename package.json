@@ -1,0 +1,34 @@
+{
+  "name": "hmmmusic",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node build.mjs",
+    "test": "node tests/site.mjs"
+  },
+  "dependencies": {
+    "@audio/encode-flac": "1.4.4",
+    "@audio/encode-mp3": "2.0.2",
+    "@audio/encode-wav": "1.5.4",
+    "comlink": "4.4.2",
+    "fflate": "0.8.4",
+    "fft.js": "4.0.4",
+    "idb": "8.0.4",
+    "lucide-react": "0.577.0",
+    "midi-file": "1.2.4",
+    "onnxruntime-web": "1.31.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "rppp": "0.4.2",
+    "spessasynth_core": "4.4.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.58.2",
+    "typescript": "5.9.3"
+  }
+}
