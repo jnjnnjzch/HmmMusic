@@ -1,5 +1,6 @@
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
+import {QRCodeCanvas} from 'qrcode.react'
 import {ArrowDown, ArrowUp, Check, CircleHelp, CirclePlus, Copy, Download, FileAudio2,
   FolderOpen, Headphones, LibraryBig, Link2, LoaderCircle, Mic, Minus, Music2, Pause, Pencil, Play, Plus,
   Repeat2, RotateCcw, SkipBack, SlidersHorizontal, Sparkles, Square, Trash2, Undo2, Redo2, Upload, X} from 'lucide-react'
@@ -65,6 +66,7 @@ function Room(){
   const [punchLength,punchSize]=useState(4)
   const [tap,setTap]=useState<number[]>([])
   const fileInput=useRef<HTMLInputElement>(null)
+  const qr=useRef<HTMLCanvasElement>(null)
   const archiveInput=useRef<HTMLInputElement>(null)
   const player=useRef<Player|null>(null)
   const working=useRef(false)
@@ -183,6 +185,16 @@ function Room(){
   function upload(){
     modal('upload')
     if(p.tracks.length<16)fileInput.current?.click()
+  }
+  function saveQR(){
+    qr.current!.toBlob(blob=>{
+      if(!blob)return setError('无法生成二维码图片，请复制网址。')
+      download({name:'HmmMusic.png',kind:'png',blob})
+    },'image/png')
+  }
+  function copyLink(){
+    if(!navigator.clipboard)return setError('请选中网址并复制。')
+    void navigator.clipboard.writeText(site).then(()=>setCopied(true)).catch(()=>setError('请选中网址并复制。'))
   }
   function useVoice(v:Voice,trim:boolean,program:number){
     if(punch){
@@ -496,10 +508,16 @@ function Room(){
     </main>}
     {panel==='help'&&<Modal title="HmmMusic 使用说明" close={()=>setPanel(null)} large><Help/></Modal>}
     {panel==='share'&&<Modal title="分享 HmmMusic" close={()=>setPanel(null)}>
-      <p>朋友打开这个网址就能开始创作。链接里没有你的录音和作品。分享成品时，请在「导出音乐」里选择 MP3。</p>
+      <div className="scan">
+        <QRCodeCanvas ref={qr} size={740} marginSize={4} level="M" fgColor="#242621" value={site} title="HmmMusic 网页二维码"/>
+        <b>用手机扫码，打开 HmmMusic</b>
+        <small>链接只打开音乐工具，不包含你的录音和作品。</small>
+      </div>
       <input className="nameField" readOnly aria-label="网页链接" value={site} onFocus={e=>e.target.select()}/>
-      <div className="dialogFoot"><button className="primary wide" onClick={()=>void navigator.clipboard.writeText(site).then(()=>setCopied(true)).catch(()=>setError('请选中网址并复制。'))}>
-        {copied?<Check/>:<Copy/>}{copied?'已复制链接':'复制链接'}</button></div>
+      <div className="dialogFoot shareFoot">
+        <button className="secondary" onClick={saveQR}><Download/> 保存二维码</button>
+        <button className="primary" onClick={copyLink}>{copied?<Check/>:<Copy/>}{copied?'已复制链接':'复制链接'}</button>
+      </div>
     </Modal>}
     {panel==='library'&&<Modal title="我的作品" close={()=>setPanel(null)} large>
       <p>作品保存在当前浏览器中。清理网站数据或更换设备前，请在「导出音乐」中下载工程备份。</p>

@@ -106,6 +106,9 @@ export async function beginRecording(
   project:Project, at:number, count:boolean, tick:boolean, backing:boolean,
   onVolume:(v:number)=>void, onLost:()=>void
 ):Promise<Recording> {
+  if(!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode){
+    throw new Error('这个浏览器无法使用麦克风。请在系统浏览器中打开 HmmMusic，或选择导入录音。')
+  }
   const ctx=await audio()
   if(!captureLoaded) {
     await ctx.audioWorklet.addModule(new URL('./capture.js',document.baseURI))

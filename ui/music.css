@@ -44,7 +44,10 @@ header{height:var(--header);border-bottom:1px solid var(--line);background:var(-
 .saved>.recent{flex:1;min-width:0}
 .library+.example{margin-top:13px}
 .busy small{display:block;margin-top:2px}
-.webLink{color:inherit}
+.scan{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;margin:4px auto 19px}
+.scan canvas{width:min(196px,62vw,36dvh)!important;height:auto!important;border:1px solid var(--line);border-radius:13px;margin-bottom:9px;image-rendering:pixelated}
+.shareFoot button{flex:1}
+.scan+.nameField{font:14px/1.5 "Segoe UI",sans-serif;padding:10px 12px}
 .nav{margin-left:10px;padding-left:15px;position:relative}
 .nav::before{content:"";position:absolute;width:1px;height:22px;background:var(--line);left:0}
 .nav button,.helpBtn{color:#585951;font-weight:500}

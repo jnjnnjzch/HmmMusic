@@ -3,6 +3,8 @@ import {join} from 'node:path'
 import {readFile} from 'node:fs/promises'
 import {parseMidi} from 'midi-file'
 import {unzipSync,strFromU8} from 'fflate'
+import jsQR from 'jsqr'
+import {PNG} from 'pngjs'
 import assert from 'node:assert/strict'
 
 await session(async({view,folder,url,requests})=>{
@@ -52,6 +54,20 @@ await session(async({view,folder,url,requests})=>{
   await shot('home')
   await click('分享网页')
   assert.equal(await page.getByLabel('网页链接').inputValue(),url)
+  const verifyCode=data=>{
+    const png=PNG.sync.read(data)
+    const qr=jsQR(new Uint8ClampedArray(png.data),png.width,png.height)
+    assert.equal(qr?.data,url)
+    console.log('二维码',png.width,png.height,qr.data)
+  }
+  await shot('share')
+  verifyCode(await page.locator('.scan canvas').screenshot())
+  const downloadQR=page.waitForEvent('download')
+  await click('保存二维码')
+  const picture=await downloadQR
+  const picturePath=join(folder,'HmmMusic.png')
+  await picture.saveAs(picturePath)
+  verifyCode(await readFile(picturePath))
   await click('关闭')
   await click('录制哼唱')
   await button('开始录音').waitFor()
@@ -155,6 +171,10 @@ await session(async({view,folder,url,requests})=>{
   const mobile=await view(390,844,true)
   await mobile.shot('mobile',true)
   assert.equal(await mobile.page.locator('.recent').count(),0)
+  await mobile.click('分享网页')
+  verifyCode(await mobile.page.locator('.scan canvas').screenshot())
+  await mobile.shot('mobile-share')
+  await mobile.click('关闭')
   await mobile.click('作品库')
   const upload=mobile.page.waitForEvent('filechooser')
   await mobile.click('导入工程')

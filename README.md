@@ -14,7 +14,7 @@
 
 ## 分享和备份
 
-「分享网页」复制的是创作工具的网址。其他设备打开链接后，会看到各自浏览器里保存的作品。
+「分享网页」可以复制网址或保存二维码。朋友扫码即可开始创作，看到的是各自浏览器里保存的作品。
 
 | 想做的事情 | 导出格式 |
 | --- | --- |
@@ -50,6 +50,7 @@ npm run build
 ```sh
 npm test
 node tests/measure.mjs
+node tests/record.mjs
 node tests/layout.mjs
 ```
 
